@@ -1,0 +1,21 @@
+# Core framework
+fastapi
+uvicorn[standard]
+
+# Database
+pymongo
+python-dotenv
+
+# Machine Learning / NLP
+joblib
+numpy
+scikit-learn
+faiss-cpu
+sentence-transformers
+pyarrow
+
+# Audio transcription
+openai-whisper
+
+# Utilities
+python-multipart
