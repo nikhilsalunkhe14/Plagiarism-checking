@@ -19,3 +19,12 @@ openai-whisper
 
 # Utilities
 python-multipart
+
+streamlit
+joblib
+numpy
+scikit-learn
+plotly
+python-dotenv
+ollama         # optional, only needed if you want Ollama generation via Python client
+openai-whisper # optional, only if you want local whisper transcription (heavy)
