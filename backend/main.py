@@ -8,6 +8,20 @@ import random
 import json
 import whisper
 from ollama import Client
+from fastapi import FastAPI, Request, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+import os, random, json
+from pymongo import MongoClient
+from pydantic import BaseModel
+import joblib
+import whisper
+from fastapi import FastAPI
+from backend.question_api import router as question_router
+
+app = FastAPI()
+app.include_router(question_router)
+
 
 # -----------------------
 # App Setup
@@ -75,6 +89,21 @@ def load_questions():
     return questions
 
 questions_pool = load_questions()
+
+# PyArrow fix only if you import pyarrow anywhere (optional)
+try:
+    import pyarrow as pa
+    if not hasattr(pa, "PyExtensionType"):
+        pa.PyExtensionType = pa.ExtensionType
+except Exception:
+    pass
+
+from detector_api import router as detector_router
+
+load_dotenv()
+app = FastAPI()
+# (rest of your main.py unchanged)
+app.include_router(detector_router, prefix="/detector", tags=["detector"])
 
 # -----------------------
 # Generate Random Question

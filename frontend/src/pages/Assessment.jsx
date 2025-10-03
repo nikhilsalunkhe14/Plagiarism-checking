@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import VoiceTextInput from "../components/VoiceTextInput";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "@clerk/clerk-react";
+// eslint-disable-next-line no-unused-vars
+import { motion } from "framer-motion";
 
 const Assessment = () => {
   const [question, setQuestion] = useState("");
@@ -20,7 +22,7 @@ const Assessment = () => {
       setLoading(true);
       setError("");
       try {
-        const res = await fetch("http://127.0.0.1:8000/generate-question");
+        const res = await fetch("http://127.0.0.1:8000/generate-question?source=ollama");
         const data = await res.json();
 
         if (mounted) {
@@ -84,41 +86,67 @@ const Assessment = () => {
   if (!started) {
     return (
       <div className="flex justify-center items-center h-screen">
-        <button
+        <motion.button
           onClick={() => setStarted(true)}
           className="px-6 py-3 bg-green-600 text-white rounded-lg shadow-md hover:bg-green-700"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
         >
           Start Assessment
-        </button>
+        </motion.button>
       </div>
     );
   }
 
   return (
-    <div className="max-w-2xl mx-auto p-6">
+    <motion.div
+      className="max-w-2xl mx-auto p-6"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
+    >
       {/* ✅ Dynamic username */}
       {user && (
-        <h2 className="text-lg font-semibold mb-6">
+        <motion.h2
+          className="text-lg font-semibold mb-6"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
           Welcome, {user.firstName || user.username || user.id}
-        </h2>
+        </motion.h2>
       )}
 
       {loading ? (
         <p>Loading question...</p>
       ) : (
         <>
-          <h3 className="text-xl font-semibold mb-4">{question}</h3>
+          <motion.h3
+            className="text-xl font-semibold mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            {question}
+          </motion.h3>
+
           <VoiceTextInput value={answer} onChange={setAnswer} />
           {error && <p className="text-red-500 mt-2">{error}</p>}
-          <button
+
+          <motion.button
             onClick={handleSubmit}
             className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
           >
             Submit Answer
-          </button>
+          </motion.button>
         </>
       )}
-    </div>
+    </motion.div>
   );
 };
 

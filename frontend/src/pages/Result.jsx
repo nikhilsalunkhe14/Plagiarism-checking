@@ -8,6 +8,8 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
+// eslint-disable-next-line no-unused-vars
+import { motion } from "framer-motion";  // ✅ now actually used
 
 const COLORS = ["#ef4444", "#22c55e"]; // Red for AI, Green for Human
 
@@ -20,15 +22,21 @@ const Result = () => {
 
   if (!question || !answer || !analysis) {
     return (
-      <div className="flex flex-col items-center justify-center h-screen bg-gray-50">
+      <motion.div
+        className="flex flex-col items-center justify-center h-screen bg-gray-50"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
         <p className="text-red-500 font-semibold text-lg">No result data available.</p>
-        <button
+        <motion.button
           onClick={() => navigate("/assessment")}
           className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
         >
           Go Back to Assessment
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
     );
   }
 
@@ -39,47 +47,47 @@ const Result = () => {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-xl mt-6">
-      <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">
+    <motion.div
+      className="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-xl mt-6"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+    >
+      <motion.h2
+        className="text-3xl font-bold mb-6 text-center text-gray-800"
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
         Assessment Report
-      </h2>
+      </motion.h2>
 
       {/* Question */}
-      <div className="mb-6">
+      <motion.div
+        className="mb-6"
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+      >
         <h3 className="font-semibold text-gray-700">Question:</h3>
         <p className="p-3 bg-gray-100 rounded-md mt-2">{question}</p>
-      </div>
+      </motion.div>
 
       {/* Answer */}
-      <div className="mb-6">
+      <motion.div
+        className="mb-6"
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+      >
         <h3 className="font-semibold text-gray-700">Your Answer:</h3>
         <p className="p-3 bg-gray-50 border rounded-md mt-2">{answer}</p>
-      </div>
-
-      {/* Sentence-level Highlighting */}
-      {analysis.sentence_scores && analysis.sentence_scores.length > 0 && (
-        <div className="mb-6">
-          <h3 className="font-semibold text-gray-700">Sentence-level Analysis:</h3>
-          <div className="space-y-2 mt-2">
-            {analysis.sentence_scores.map((s, idx) => (
-              <p
-                key={idx}
-                className={`p-2 rounded-md text-sm ${
-                  s.label === "AI" ? "bg-red-100 text-red-700" : "bg-green-100 text-green-700"
-                }`}
-              >
-                {s.sentence}{" "}
-                <span className="text-xs text-gray-500">
-                  ({s.ai_percentage}% AI | {s.human_percentage}% Human)
-                </span>
-              </p>
-            ))}
-          </div>
-        </div>
-      )}
+      </motion.div>
 
       {/* Analysis Summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-center">
+      <motion.div
+        className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
         <div className="p-4 border rounded-lg bg-gray-50">
           <p className="font-semibold text-gray-600">Prediction</p>
           <p className="text-lg font-bold text-gray-800">{analysis.prediction}</p>
@@ -92,10 +100,15 @@ const Result = () => {
           <p className="font-semibold text-gray-600">Human Probability</p>
           <p className="text-lg font-bold text-green-500">{analysis.human_percentage}%</p>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Graph (AI vs Human) */}
-      <div className="w-full h-72 mb-8">
+      {/* Graph */}
+      <motion.div
+        className="w-full h-72 mb-8"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+      >
         <ResponsiveContainer>
           <PieChart>
             <Pie
@@ -117,34 +130,19 @@ const Result = () => {
             <Legend />
           </PieChart>
         </ResponsiveContainer>
-      </div>
-
-      {/* Similar Neighbors */}
-      {analysis.neighbors && analysis.neighbors.length > 0 && (
-        <div className="mb-6">
-          <h3 className="font-semibold text-gray-700">Similar Answers:</h3>
-          <ul className="list-disc ml-6 mt-2 space-y-1">
-            {analysis.neighbors.map((n, idx) => (
-              <li key={idx} className="text-sm text-gray-600">
-                <span className="font-semibold">{n.label}:</span> {n.text}{" "}
-                <span className="text-gray-500 text-xs">
-                  (distance: {n.distance.toFixed(3)})
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      </motion.div>
 
       <div className="text-center">
-        <button
+        <motion.button
           onClick={() => navigate("/assessment")}
           className="mt-4 px-6 py-2 bg-green-600 text-white rounded-lg shadow hover:bg-green-700 transition"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
         >
           Take Another Question
-        </button>
+        </motion.button>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
